@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant A as Payer app (PSP)
+    participant PB as Payer's PSP bank
+    participant N as NPCI UPI Switch
+    participant RB as Payer's bank (Remitter)
+    participant BB as Payee's bank (Beneficiary)
+    A->>PB: Pay Rs 500 to shop@okbank, UPI PIN (encrypted on device)
+    PB->>N: Payment request
+    N->>N: Resolve VPA shop@okbank -> account at payee bank
+    N->>RB: Debit request (with encrypted PIN)
+    RB->>RB: Verify PIN, balance, limits, fraud checks
+    RB-->>N: Debit SUCCESS
+    N->>BB: Credit request
+    BB-->>N: Credit SUCCESS
+    N-->>PB: Transaction SUCCESS (UTR / RRN)
+    PB-->>A: Paid Rs 500
+    Note over RB,BB: Actual money between banks is settled later<br/>in net settlement cycles via RBI accounts

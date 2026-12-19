@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant B as Browser
+    participant S as Server
+    participant St as Session Store (Redis)
+    Note over B,St: SESSION-BASED
+    B->>S: login
+    S->>St: save session abc123 = {userId 7}
+    S-->>B: Set-Cookie: sid=abc123 (HttpOnly)
+    B->>S: GET /profile (cookie sid=abc123)
+    S->>St: lookup abc123
+    St-->>S: userId 7
+    S-->>B: profile
+    Note over B,St: JWT-BASED
+    B->>S: login
+    S-->>B: JWT {sub 7, exp} signed
+    B->>S: GET /profile (Authorization: Bearer JWT)
+    S->>S: verify signature, no store lookup
+    S-->>B: profile

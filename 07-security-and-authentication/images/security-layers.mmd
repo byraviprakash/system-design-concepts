@@ -1,0 +1,7 @@
+flowchart TB
+    U[User / Attacker] --> L1["1 Network edge<br/>DDoS protection, firewall, WAF"]
+    L1 --> L2["2 Transport<br/>HTTPS / TLS, HSTS"]
+    L2 --> L3["3 API Gateway<br/>AuthN, rate limiting, input size limits"]
+    L3 --> L4["4 Application<br/>AuthZ, input validation, output encoding,<br/>CSRF/XSS/SQLi protection"]
+    L4 --> L5["5 Data<br/>encryption at rest, least privilege DB users,<br/>secrets in Key Vault, backups"]
+    L5 --> L6["6 Monitoring<br/>logs, alerts, audit trail, SIEM"]

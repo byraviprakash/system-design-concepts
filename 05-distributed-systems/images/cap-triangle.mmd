@@ -1,0 +1,7 @@
+flowchart TB
+    C((Consistency)) --- A((Availability))
+    A --- P((Partition<br/>tolerance))
+    P --- C
+    C -. "CP: MongoDB (default), HBase, etcd, ZooKeeper, Spanner" .- P
+    A -. "AP: Cassandra, DynamoDB (default), CouchDB, DNS" .- P
+    C -. "CA: only possible with NO network partition = single node RDBMS" .- A

@@ -1,0 +1,14 @@
+flowchart TB
+    U[Users / Apps] --> CDN[CDN + WAF + Bot protection / CAPTCHA]
+    CDN --> LB[Load Balancer]
+    LB --> WR["Virtual Waiting Room<br/>(queue + token)"]
+    WR -->|admits N users / sec| GW[API Gateway<br/>rate limit per user/IP]
+    GW --> SR[Search Service] --> SC[("Search cache<br/>Redis - train, availability snapshot")]
+    GW --> BK[Booking Service]
+    BK --> INV[("Seat Inventory<br/>Redis atomic counters / locks")]
+    BK --> DB[("Bookings DB<br/>SQL - ACID")]
+    BK --> PAY[Payment Service] --> PG[Payment Gateway / UPI]
+    PAY -->|PaymentResult event| MQ[[Message Queue]]
+    MQ --> BK
+    MQ --> NT[SMS / Email PNR]
+    TO[Hold-expiry worker] --> INV

@@ -1,0 +1,21 @@
+flowchart TB
+    App[Mobile / Web client] --> CDN[CDN - images and videos]
+    App --> LB[Load Balancer / API Gateway]
+    LB --> UP[Upload Service]
+    LB --> FS[Feed Service]
+    LB --> PS[Post Service]
+    LB --> US[User / Follow Service]
+    LB --> SS[Search Service]
+    UP -->|"1 pre-signed URL"| App
+    App -->|"2 upload media directly"| OBJ[("Object Storage<br/>S3 / Blob")]
+    OBJ --> MP["Media processing<br/>resize, transcode, thumbnails"]
+    MP --> CDN
+    PS --> PDB[("Posts DB<br/>Cassandra / sharded SQL")]
+    US --> GDB[("Follow graph DB")]
+    PS -->|PostCreated| MQ[[Kafka]]
+    MQ --> FO[Fan-out workers]
+    FO --> FC[("Feed cache<br/>Redis: feed:userId list")]
+    MQ --> NS[Notification Service]
+    MQ --> IDX[(Search index - Elasticsearch)]
+    FS --> FC
+    SS --> IDX

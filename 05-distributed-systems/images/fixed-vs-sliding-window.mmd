@@ -1,0 +1,8 @@
+flowchart LR
+    subgraph FW["Fixed window - limit 100/min"]
+        W1["12:00-12:01<br/>100 requests at 12:00:59"] --> W2["12:01-12:02<br/>100 requests at 12:01:00"]
+        W2 --> X["= 200 requests in 2 seconds - edge burst problem"]
+    end
+    subgraph SW["Sliding window - limit 100/min"]
+        S1["Always counts the LAST 60 seconds<br/>from now"] --> S2["Edge burst is blocked"]
+    end

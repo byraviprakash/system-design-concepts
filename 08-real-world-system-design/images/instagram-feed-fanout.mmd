@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Push["Normal user posts - fan-out on WRITE"]
+        N[Ravi posts] --> W[Fan-out worker]
+        W --> F1["feed:follower1"]
+        W --> F2["feed:follower2"]
+        W --> F3["feed:follower3"]
+    end
+    subgraph Pull["Celebrity posts - fan-out on READ"]
+        CEL[Celebrity posts] --> CP[(Celebrity posts store)]
+        R[User opens feed] --> M{Merge}
+        F1 --> M
+        CP --> M
+        M --> OUT[Ranked feed]
+    end

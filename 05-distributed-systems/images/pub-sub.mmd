@@ -1,0 +1,6 @@
+flowchart LR
+    O[Order Service] -->|publish OrderPlaced| T{{Topic / Exchange}}
+    T --> S1[Email Service]
+    T --> S2[Inventory Service]
+    T --> S3[Analytics Service]
+    T --> S4[Invoice Service]

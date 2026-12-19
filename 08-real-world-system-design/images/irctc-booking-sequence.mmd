@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant U as User
+    participant B as Booking Service
+    participant R as Redis Inventory
+    participant D as Bookings DB
+    participant P as Payment
+    U->>B: Book 2 seats, train 12301, 3A
+    B->>R: Atomic DECRBY seats 2 (Lua: only if >= 2)
+    alt Seats available
+        R-->>B: OK, hold for 10 min
+        B->>D: Insert booking status=PENDING_PAYMENT
+        B-->>U: Pay within 10 min
+        U->>P: Pay (idempotency key = bookingId)
+        P-->>B: SUCCESS
+        B->>D: status=CONFIRMED, PNR generated
+        B-->>U: PNR + ticket
+    else Not available
+        R-->>B: FAIL
+        B-->>U: Waitlist / RAC offer
+    end
+    Note over B,R: If payment fails or times out, worker releases the hold (INCRBY 2)

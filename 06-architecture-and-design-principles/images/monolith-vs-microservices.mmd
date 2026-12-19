@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph M["Monolith"]
+        direction TB
+        UI1[UI + API] --> MOD["Users | Orders | Payments | Notifications<br/>(one process)"] --> DB1[(One shared DB)]
+    end
+    subgraph MS["Microservices"]
+        direction TB
+        C[Clients] --> GW[API Gateway]
+        GW --> US[User Service] --> UDB[(Users DB)]
+        GW --> OS[Order Service] --> ODB[(Orders DB)]
+        GW --> PS[Payment Service] --> PDB[(Payments DB)]
+        OS -- OrderPlaced event --> MQ[[Message Broker]]
+        MQ --> NS[Notification Service]
+        MQ --> PS
+    end

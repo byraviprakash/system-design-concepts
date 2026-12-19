@@ -1,0 +1,6 @@
+flowchart TB
+    R["Refill: +10 tokens / second"] --> B[("Bucket<br/>capacity 100 tokens")]
+    Req[Incoming request] --> Chk{Token available?}
+    B --- Chk
+    Chk -->|yes: take 1 token| OK[Process request 200]
+    Chk -->|no| NO[Reject 429 Too Many Requests]

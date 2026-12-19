@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as User
+    participant N1 as Node 1 (has new value x=5)
+    participant N2 as Node 2 (still x=3)
+    Note over N1,N2: Network link broken (partition)
+    U->>N2: read x
+    alt Choose Consistency (CP)
+        N2-->>U: ERROR / timeout - cannot confirm latest
+    else Choose Availability (AP)
+        N2-->>U: x = 3 (may be stale)
+    end

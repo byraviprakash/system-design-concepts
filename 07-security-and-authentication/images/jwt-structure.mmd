@@ -1,0 +1,6 @@
+flowchart TB
+    H["HEADER<br/>alg: HS256<br/>typ: JWT"] --> DOT1(( . ))
+    DOT1 --> P["PAYLOAD<br/>sub: 7<br/>role: admin<br/>exp: 1766150000"]
+    P --> DOT2(( . ))
+    DOT2 --> S["SIGNATURE<br/>HMAC-SHA256(header.payload, secret)"]
+    S -.->|"If anyone changes payload,<br/>signature no longer matches"| V{Server verifies}

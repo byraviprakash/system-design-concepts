@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    Note over A,D: WRITE-THROUGH
+    A->>C: write x=5
+    C->>D: write x=5 (sync)
+    D-->>C: ok
+    C-->>A: ok (slower, safe)
+    Note over A,D: WRITE-BACK
+    A->>C: write x=5
+    C-->>A: ok (fast)
+    C--)D: later: flush x=5 in a batch
+    Note over A,D: WRITE-AROUND
+    A->>D: write x=5
+    D-->>A: ok
+    Note over C: cache not updated, next read misses

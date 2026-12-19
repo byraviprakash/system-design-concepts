@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant C as Client
+    participant A as Auth Server / API
+    participant R as Resource API
+    C->>A: POST /login (email, password)
+    A->>A: Check password hash
+    A-->>C: access token (JWT, 15 min) + refresh token (long, stored safely)
+    C->>R: GET /orders  Authorization: Bearer JWT
+    R->>R: Verify signature + exp + iss + aud (no DB call)
+    R-->>C: 200 OK orders
+    Note over C,A: When access token expires
+    C->>A: POST /refresh (refresh token)
+    A-->>C: new access token (rotate refresh token)

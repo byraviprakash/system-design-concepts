@@ -1,0 +1,6 @@
+flowchart LR
+    P1[Order Service<br/>producer] -->|OrderPlaced| Q[["Queue<br/>msg msg msg msg"]]
+    P2[Web API<br/>producer] --> Q
+    Q --> C1[Worker 1<br/>consumer]
+    Q --> C2[Worker 2<br/>consumer]
+    Q -. after N failures .-> DLQ[[Dead Letter Queue]]

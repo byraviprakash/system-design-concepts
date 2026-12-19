@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph Users
+        P[Payer app] 
+        Q[Payee app / QR]
+    end
+    P --> PSP1[PSP Bank Switch]
+    Q --> PSP2[PSP Bank Switch]
+    PSP1 <--> NPCI{{"NPCI UPI Switch<br/>VPA mapper, routing,<br/>txn ledger, settlement"}}
+    PSP2 <--> NPCI
+    NPCI <--> RB[(Remitter Bank CBS)]
+    NPCI <--> BB[(Beneficiary Bank CBS)]
+    NPCI --> SET[Settlement with RBI]
+    NPCI --> FRM[Fraud / risk engine]

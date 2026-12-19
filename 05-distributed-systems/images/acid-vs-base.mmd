@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph ACID["ACID - strict, correct now"]
+        T1[BEGIN] --> T2[Debit A 100] --> T3[Credit B 100] --> T4{All OK?}
+        T4 -->|yes| T5[COMMIT]
+        T4 -->|no| T6[ROLLBACK all]
+    end
+    subgraph BASE["BASE - available, correct later"]
+        W[Write like on Node 1] --> R1[Node 1: 101 likes]
+        W -. async sync .-> R2[Node 2: 100 likes for a moment]
+        R2 -. soon .-> R3[Node 2: 101 likes]
+    end

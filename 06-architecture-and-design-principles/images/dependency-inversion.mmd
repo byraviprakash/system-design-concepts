@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph Bad["Without DIP"]
+        OS1[OrderService] --> SQL1[SqlOrderRepository]
+    end
+    subgraph Good["With DIP"]
+        OS2[OrderService] --> IR[[IOrderRepository]]
+        SQL2[SqlOrderRepository] -.implements.-> IR
+        MONGO[MongoOrderRepository] -.implements.-> IR
+        FAKE[FakeRepo for tests] -.implements.-> IR
+    end

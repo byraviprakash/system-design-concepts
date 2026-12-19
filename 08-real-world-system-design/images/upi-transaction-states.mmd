@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> INITIATED
+    INITIATED --> DEBIT_PENDING
+    DEBIT_PENDING --> DEBITED: debit ok
+    DEBIT_PENDING --> FAILED: debit fail
+    DEBITED --> CREDIT_PENDING
+    CREDIT_PENDING --> SUCCESS: credit ok
+    CREDIT_PENDING --> REVERSAL: credit fail / timeout
+    REVERSAL --> REVERSED: money back to payer
+    SUCCESS --> [*]
+    FAILED --> [*]
+    REVERSED --> [*]
