@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph V["Vertical - scale UP"]
+        direction TB
+        S1["Server<br/>4 CPU / 8 GB"] ==> S2["Same server<br/>32 CPU / 128 GB"]
+    end
+    subgraph H["Horizontal - scale OUT"]
+        direction TB
+        LB[Load Balancer] --> A[Server 1]
+        LB --> B[Server 2]
+        LB --> C[Server 3]
+        LB --> D[Server N ...]
+    end

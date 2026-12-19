@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    Note over C,S: Short polling - wasteful
+    C->>S: Any new message?
+    S-->>C: No
+    C->>S: Any new message?
+    S-->>C: Yes, here it is
+    Note over C,S: WebSocket - one connection, push
+    C->>S: HTTP GET Upgrade: websocket
+    S-->>C: 101 Switching Protocols
+    S--)C: new message
+    C--)S: reply
+    S--)C: new message

@@ -1,0 +1,7 @@
+flowchart TB
+    T["Orders table<br/>id | user | amount | date | invoice_pdf"]
+    T -->|Horizontal: split ROWS| H1["P_2024: rows with date in 2024"]
+    T -->|Horizontal| H2["P_2025: rows with date in 2025"]
+    T -->|Horizontal| H3["P_2026: rows with date in 2026"]
+    T -->|Vertical: split COLUMNS| V1["orders_core: id, user, amount, date"]
+    T -->|Vertical| V2["orders_files: id, invoice_pdf"]

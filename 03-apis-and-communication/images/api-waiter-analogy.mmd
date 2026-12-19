@@ -1,0 +1,6 @@
+flowchart LR
+    C["Client<br/>(mobile app, web, other service)"] -->|"Request: GET /orders/42<br/>+ headers + auth token"| API["API<br/>(contract / endpoints)"]
+    API --> S[Server logic]
+    S --> DB[(Database)]
+    S --> API
+    API -->|"Response: 200 OK + JSON"| C

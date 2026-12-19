@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph SDK["SDK (e.g. Stripe .NET SDK)"]
+        L[Client library classes]
+        A[Auth + retries + serialization]
+        D[Docs, samples, tools]
+    end
+    App[Your .NET app] --> L
+    L --> A
+    A -->|HTTPS calls| API[(Stripe REST API)]
+    App2[Your app without SDK] -->|raw HttpClient + JSON| API

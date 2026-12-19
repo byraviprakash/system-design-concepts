@@ -1,0 +1,11 @@
+flowchart LR
+    U1[User] --> LB{{Load Balancer}}
+    U2[User] --> LB
+    U3[User] --> LB
+    LB -->|request| S1[Server 1 - healthy]
+    LB -->|request| S2[Server 2 - healthy]
+    LB -. no traffic .-> S3[Server 3 - DOWN]
+    LB -. "health check GET /health every 10s" .-> S1
+    LB -. health check .-> S2
+    LB -. "health check fails" .-> S3
+    style S3 fill:#fdd,stroke:#c00

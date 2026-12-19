@@ -1,0 +1,6 @@
+flowchart LR
+    APP[App] -->|writes| P[("Primary / Leader")]
+    APP -->|reads| R1[("Replica 1")]
+    APP -->|reads| R2[("Replica 2")]
+    P -->|replicate changes| R1
+    P -->|replicate changes| R2

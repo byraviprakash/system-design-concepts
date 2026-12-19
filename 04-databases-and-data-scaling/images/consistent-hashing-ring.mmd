@@ -1,0 +1,7 @@
+flowchart LR
+    K1([key: user 17]) -->|hash on ring, go clockwise| N1
+    K2([key: user 42]) -->|go clockwise| N2
+    K3([key: user 99]) -->|go clockwise| N3
+    subgraph Ring["Hash ring 0 ... 2^32"]
+        N1[Shard A at 1000] --> N2[Shard B at 2000] --> N3[Shard C at 3000] --> N1
+    end

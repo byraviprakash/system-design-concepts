@@ -1,0 +1,2 @@
+flowchart TB
+    B["Browser cache<br/>(HTTP headers)"] --> CDN["CDN cache<br/>(edge)"] --> LB["Reverse proxy cache<br/>(Nginx)"] --> APP["App cache<br/>in-memory / Redis"] --> DB[("Database<br/>buffer pool / query cache")]

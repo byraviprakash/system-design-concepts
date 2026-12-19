@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant U as User
+    participant E as CDN Edge
+    participant O as Origin
+    U->>E: GET /img/cat.jpg
+    alt Not in edge cache (MISS)
+        E->>O: GET /img/cat.jpg
+        O-->>E: cat.jpg + Cache-Control max-age=86400
+        E-->>U: cat.jpg
+    else In cache (HIT)
+        E-->>U: cat.jpg (fast)
+    end

@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as App
+    participant C as Redis
+    participant D as Database
+    A->>C: GET product:42
+    alt HIT
+        C-->>A: product data
+    else MISS
+        C-->>A: null
+        A->>D: SELECT * FROM products WHERE id=42
+        D-->>A: row
+        A->>C: SET product:42 (TTL 10 min)
+    end

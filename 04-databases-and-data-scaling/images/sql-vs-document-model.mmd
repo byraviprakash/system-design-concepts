@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph SQL["SQL - 3 tables + JOIN"]
+        U["users<br/>id=1, name=Ravi"]
+        A["addresses<br/>user_id=1, city=Patna"]
+        O["orders<br/>user_id=1, total=500"]
+        U --- A
+        U --- O
+    end
+    subgraph DOC["Document - one JSON"]
+        D["{ _id: 1,<br/>name: 'Ravi',<br/>address: { city: 'Patna' },<br/>orders: [ { total: 500 } ] }"]
+    end
+    SQL -. same data .-> DOC

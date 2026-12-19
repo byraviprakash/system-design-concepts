@@ -1,0 +1,11 @@
+flowchart TB
+    O[("Origin Server<br/>(USA)")]
+    E1[Edge - Mumbai]
+    E2[Edge - London]
+    E3[Edge - Singapore]
+    O -->|copy once on miss| E1
+    O -->|copy once on miss| E2
+    O -->|copy once on miss| E3
+    U1[User in Delhi] -->|~20 ms| E1
+    U2[User in Paris] -->|~15 ms| E2
+    U3[User in Jakarta] -->|~25 ms| E3

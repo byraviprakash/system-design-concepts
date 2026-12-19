@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph HLD["HLD - big picture"]
+        direction LR
+        C[Client] --> LB[Load Balancer] --> API[Order Service]
+        API --> Cache[(Redis)]
+        API --> DB[(Orders DB)]
+        API --> Q[[Message Queue]] --> N[Notification Service]
+    end
+    subgraph LLD["LLD - inside Order Service"]
+        direction LR
+        Ctrl[OrderController] --> Svc[OrderService]
+        Svc --> Repo[IOrderRepository]
+        Svc --> Pay[IPaymentGateway]
+        Repo --> Impl[SqlOrderRepository]
+    end
+    API -. zoom in .-> Ctrl

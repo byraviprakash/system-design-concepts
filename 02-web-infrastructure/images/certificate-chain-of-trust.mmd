@@ -1,0 +1,5 @@
+flowchart TB
+    R["Root CA certificate<br/>(stored in OS / browser)"] -->|signs| I[Intermediate CA certificate]
+    I -->|signs| L["Leaf certificate<br/>CN = bank.com"]
+    L -->|sent by| S[bank.com server]
+    B[Browser] -->|verifies chain up to| R

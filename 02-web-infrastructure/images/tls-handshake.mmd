@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant C as Browser
+    participant S as Server (bank.com)
+    C->>S: ClientHello (TLS versions, ciphers, key share)
+    S-->>C: ServerHello (chosen cipher, key share)
+    S-->>C: Certificate + signature (encrypted from here)
+    S-->>C: Finished
+    Note over C: Verify certificate chain to a trusted Root CA,<br/>check domain name and expiry
+    C->>S: Finished
+    Note over C,S: Both derive the same session key (ECDHE)<br/>All HTTP data now encrypted with fast symmetric key (AES/ChaCha20)
+    C->>S: GET /account (encrypted)

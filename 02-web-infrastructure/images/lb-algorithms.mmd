@@ -1,0 +1,11 @@
+flowchart TB
+    subgraph RR["Round Robin"]
+        R0[Requests 1,2,3,4,5,6] --> RA["S1: req 1, 4"]
+        R0 --> RB["S2: req 2, 5"]
+        R0 --> RC["S3: req 3, 6"]
+    end
+    subgraph LC["Least Connections"]
+        L0[New request] --> LA["S1: 12 open"]
+        L0 ==>|chosen| LB2["S2: 3 open"]
+        L0 --> LCc["S3: 9 open"]
+    end

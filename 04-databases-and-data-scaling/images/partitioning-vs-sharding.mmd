@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph P["Partitioning - one server"]
+        DB1[("DB Server")]
+        DB1 --- PA[Partition A]
+        DB1 --- PB[Partition B]
+        DB1 --- PC[Partition C]
+    end
+    subgraph S["Sharding - many servers"]
+        APP[App / Shard router] -->|user_id 1-1M| SH1[("Shard 1 server")]
+        APP -->|user_id 1M-2M| SH2[("Shard 2 server")]
+        APP -->|user_id 2M-3M| SH3[("Shard 3 server")]
+    end

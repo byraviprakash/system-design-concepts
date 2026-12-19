@@ -1,0 +1,9 @@
+flowchart LR
+    APP[App] -->|"SET session:abc123 -> {userId:7}"| KV[(Key-Value Store)]
+    APP -->|"GET cart:7"| KV
+    subgraph KV_DATA["Inside the store"]
+        K1["session:abc123"] --> V1["{userId:7, role:'admin'}"]
+        K2["cart:7"] --> V2["[item 12, item 55]"]
+        K3["rate:ip:1.2.3.4"] --> V3["57"]
+    end
+    KV --- KV_DATA

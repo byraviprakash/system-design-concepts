@@ -1,0 +1,6 @@
+flowchart LR
+    C[Client app] --> REST["REST<br/>many endpoints: GET /users/1, GET /users/1/posts<br/>JSON over HTTP"]
+    C --> GQL["GraphQL<br/>one endpoint: POST /graphql<br/>client asks for exact fields"]
+    C --> GRPC["gRPC<br/>call UserService.GetUser(id=1)<br/>binary Protobuf over HTTP/2"]
+    C --> SOAP["SOAP<br/>XML envelope + WSDL contract<br/>strict, enterprise / legacy"]
+    C <--> WS["WebSocket<br/>always-open two-way connection<br/>server can push anytime"]

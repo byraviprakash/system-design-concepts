@@ -1,0 +1,8 @@
+flowchart TB
+    APP[App / Router]
+    APP --> S1P[("Shard 1 Primary<br/>users A-H")]
+    APP --> S2P[("Shard 2 Primary<br/>users I-P")]
+    APP --> S3P[("Shard 3 Primary<br/>users Q-Z")]
+    S1P --> S1R[("Shard 1 Replica")]
+    S2P --> S2R[("Shard 2 Replica")]
+    S3P --> S3R[("Shard 3 Replica")]

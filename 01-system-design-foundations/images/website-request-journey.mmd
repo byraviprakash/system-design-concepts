@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant U as User / Browser
+    participant D as DNS Resolver
+    participant C as CDN
+    participant L as Load Balancer
+    participant S as App Server
+    participant R as Cache (Redis)
+    participant DB as Database
+    U->>D: What is the IP of example.com?
+    D-->>U: 93.184.216.34 (cached for TTL)
+    U->>C: GET /logo.png, /app.js (static)
+    C-->>U: Files from nearest edge
+    U->>L: TCP + TLS handshake, then GET /api/feed
+    L->>S: Forward to a healthy server
+    S->>R: Is feed in cache?
+    alt Cache hit
+        R-->>S: Data
+    else Cache miss
+        S->>DB: SELECT ...
+        DB-->>S: Rows
+        S->>R: Save in cache
+    end
+    S-->>L: 200 OK + JSON
+    L-->>U: Response
+    U->>U: Render page

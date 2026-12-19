@@ -1,0 +1,7 @@
+flowchart TB
+    DB[Databases] --> SQL["SQL / Relational<br/>SQL Server, PostgreSQL, MySQL"]
+    DB --> NoSQL[NoSQL]
+    NoSQL --> DOC["Document<br/>MongoDB, Cosmos DB, Couchbase"]
+    NoSQL --> KV["Key-Value<br/>Redis, DynamoDB, etcd"]
+    NoSQL --> COL["Column-family / Wide-column<br/>Cassandra, HBase, ScyllaDB"]
+    NoSQL --> GR["Graph<br/>Neo4j, Neptune"]

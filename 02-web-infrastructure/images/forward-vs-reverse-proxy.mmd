@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph F["Forward Proxy - protects CLIENTS"]
+        direction LR
+        C1[Employee PC 1] --> FP[Forward Proxy]
+        C2[Employee PC 2] --> FP
+        FP --> I((Internet)) --> W1[Any website]
+    end
+    subgraph R["Reverse Proxy - protects SERVERS"]
+        direction LR
+        U[Users] --> I2((Internet)) --> RP[Reverse Proxy]
+        RP --> A1[App Server 1]
+        RP --> A2[App Server 2]
+        RP --> A3[App Server 3]
+    end

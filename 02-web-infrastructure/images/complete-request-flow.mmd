@@ -1,0 +1,15 @@
+flowchart TB
+    U[User browser / app] -->|1 resolve name| DNS[(DNS)]
+    U -->|2 static files| CDN[CDN edge]
+    CDN -. miss .-> OBJ[(Object storage S3 / Blob)]
+    U -->|3 HTTPS API call| WAF[WAF / DDoS protection]
+    WAF --> LB{{"Load Balancer<br/>TLS termination"}}
+    LB --> GW[API Gateway<br/>auth, rate limit]
+    GW --> S1[App Server 1]
+    GW --> S2[App Server 2]
+    S1 --> R[(Redis cache)]
+    S2 --> R
+    S1 --> P[(Primary DB)]
+    S2 --> RR[(Read Replica)]
+    P -. replication .-> RR
+    S1 --> MQ[[Message Queue]] --> W[Worker: emails, analytics]
